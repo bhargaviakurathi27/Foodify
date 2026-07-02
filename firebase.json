@@ -1,1 +1,33 @@
-{"flutter":{"platforms":{"android":{"default":{"projectId":"aditya-university-a48f1","appId":"1:694939782146:android:2a979d543ae07bf7706b1b","fileOutput":"android/app/google-services.json"}},"dart":{"lib/firebase_options.dart":{"projectId":"aditya-university-a48f1","configurations":{"android":"1:694939782146:android:2a979d543ae07bf7706b1b"}}}}}}
+{
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "aditya-university-a48f1",
+          "appId": "1:694939782146:android:2a979d543ae07bf7706b1b",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "aditya-university-a48f1",
+          "configurations": {
+            "android": "1:694939782146:android:2a979d543ae07bf7706b1b"
+          }
+        }
+      }
+    }
+  },
+  "emulators": {
+    "auth": {
+      "port": 9099
+    },
+    "firestore": {
+      "port": 8080
+    },
+    "ui": {
+      "enabled": true
+    },
+    "singleProjectMode": true
+  }
+}

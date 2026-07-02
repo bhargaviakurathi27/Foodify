@@ -1,5 +1,5 @@
-name: mscarto
-description: Mis Carto food delivery app
+name: Foodify
+description: Foodify is a food delivery app
 publish_to: 'none'
 version: 1.0.0+1
 
@@ -14,6 +14,7 @@ dependencies:
   firebase_auth: ^5.3.0
   cloud_firestore: ^5.4.9
   provider: ^6.1.2
+  google_fonts: ^8.1.0
 
 dev_dependencies:
   flutter_test:

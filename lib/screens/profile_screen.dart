@@ -2,9 +2,14 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'login_screen.dart';
 
-class ProfileScreen extends StatelessWidget {
+class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
 
+  @override
+  State<ProfileScreen> createState() => _ProfileScreenState();
+}
+
+class _ProfileScreenState extends State<ProfileScreen> {
   Future<void> _logout(BuildContext context) async {
     await FirebaseAuth.instance.signOut();
     if (!context.mounted) return;
@@ -12,6 +17,55 @@ class ProfileScreen extends StatelessWidget {
       MaterialPageRoute(builder: (context) => const LoginScreen()),
       (route) => false,
     );
+  }
+
+  Future<void> _editUserName(BuildContext context) async {
+    final user = FirebaseAuth.instance.currentUser;
+    final controller = TextEditingController(
+      text: user?.displayName ?? '',
+    );
+
+    final newName = await showDialog<String>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Edit Name'),
+        content: TextField(
+          controller: controller,
+          autofocus: true,
+          decoration: const InputDecoration(
+            hintText: 'Enter your name',
+            border: OutlineInputBorder(),
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(),
+            child: const Text('Cancel'),
+          ),
+          ElevatedButton(
+            onPressed: () => Navigator.of(context).pop(controller.text.trim()),
+            child: const Text('Save'),
+          ),
+        ],
+      ),
+    );
+
+    if (newName == null || newName.isEmpty) return;
+
+    try {
+      await user?.updateDisplayName(newName);
+      await user?.reload();
+      if (!context.mounted) return;
+      setState(() {}); // refresh UI with new name
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Name updated!')),
+      );
+    } catch (e) {
+      if (!context.mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Failed to update name: $e')),
+      );
+    }
   }
 
   @override
@@ -67,30 +121,25 @@ class ProfileScreen extends StatelessWidget {
                 child: Column(
                   children: [
                     ListTile(
-                      leading: const Icon(Icons.receipt_long_outlined,
+                      leading: const Icon(Icons.person_outline,
                           color: Colors.deepOrange),
-                      title: const Text('Order History'),
-                      subtitle: const Text('Coming soon'),
+                      title: const Text('User Name'),
+                      subtitle: Text(name),
                       trailing: const Icon(Icons.chevron_right),
-                      onTap: () {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(
-                            content: Text('Order history coming soon!'),
-                          ),
-                        );
-                      },
+                      onTap: () => _editUserName(context),
                     ),
                     const Divider(height: 1),
                     ListTile(
-                      leading: const Icon(Icons.location_on_outlined,
+                      leading: const Icon(Icons.receipt_long_outlined,
                           color: Colors.deepOrange),
-                      title: const Text('Delivery Addresses'),
-                      subtitle: const Text('Coming soon'),
+                      title: const Text('Order History'),
                       trailing: const Icon(Icons.chevron_right),
                       onTap: () {
+                        // TODO: Navigate to real OrderHistoryScreen once
+                        // order-saving is wired up in address_screen.dart
                         ScaffoldMessenger.of(context).showSnackBar(
                           const SnackBar(
-                            content: Text('Addresses coming soon!'),
+                            content: Text('Order history coming soon!'),
                           ),
                         );
                       },

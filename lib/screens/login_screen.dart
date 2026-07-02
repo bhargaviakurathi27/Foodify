@@ -90,7 +90,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   Image.asset('assets/images/logo.jpg', height: 110),
                   const SizedBox(height: 16),
                   Text(
-                    'mis carto',
+                    'Foodify',
                     textAlign: TextAlign.center,
                     style: Theme.of(context).textTheme.headlineMedium?.copyWith(
                           fontWeight: FontWeight.bold,

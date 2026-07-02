@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'cart_provider.dart';
+import '../provider/cart_provider.dart';
+import 'address_screen.dart';
 
 class CartScreen extends StatelessWidget {
   const CartScreen({super.key});
@@ -27,11 +28,16 @@ class CartScreen extends StatelessWidget {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Icon(Icons.shopping_cart_outlined,
-                      size: 80, color: Colors.grey),
+                  Icon(
+                    Icons.shopping_cart_outlined,
+                    size: 80,
+                    color: Colors.grey,
+                  ),
                   SizedBox(height: 16),
-                  Text('Your cart is empty',
-                      style: TextStyle(fontSize: 18, color: Colors.grey)),
+                  Text(
+                    'Your cart is empty',
+                    style: TextStyle(fontSize: 18, color: Colors.grey),
+                  ),
                 ],
               ),
             )
@@ -40,6 +46,7 @@ class CartScreen extends StatelessWidget {
               padding: const EdgeInsets.all(12),
               itemBuilder: (context, index) {
                 final item = items[index];
+
                 return Card(
                   margin: const EdgeInsets.only(bottom: 10),
                   child: Padding(
@@ -50,45 +57,64 @@ class CartScreen extends StatelessWidget {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text(item.name,
-                                  style: const TextStyle(
-                                      fontWeight: FontWeight.bold,
-                                      fontSize: 16)),
-                              Text('₹${item.price.toStringAsFixed(0)} each',
-                                  style: TextStyle(
-                                      color: Colors.grey.shade600)),
+                              Text(
+                                item.name,
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: 16,
+                                ),
+                              ),
+                              Text(
+                                '₹${item.price.toStringAsFixed(0)} each',
+                                style: TextStyle(
+                                  color: Colors.grey.shade600,
+                                ),
+                              ),
                             ],
                           ),
                         ),
+
                         Row(
                           children: [
                             IconButton(
-                              icon: const Icon(Icons.remove_circle_outline,
-                                  color: Colors.deepOrange),
+                              icon: const Icon(
+                                Icons.remove_circle_outline,
+                                color: Colors.deepOrange,
+                              ),
                               onPressed: () {
                                 cart.removeItem(item.id);
                               },
                             ),
-                            Text('${item.quantity}',
-                                style: const TextStyle(
-                                    fontSize: 16,
-                                    fontWeight: FontWeight.bold)),
+                            Text(
+                              '${item.quantity}',
+                              style: const TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
                             IconButton(
-                              icon: const Icon(Icons.add_circle_outline,
-                                  color: Colors.deepOrange),
+                              icon: const Icon(
+                                Icons.add_circle_outline,
+                                color: Colors.deepOrange,
+                              ),
                               onPressed: () {
                                 cart.addItem(
-                                    item.id, item.name, item.price);
+                                  item.id,
+                                  item.name,
+                                  item.price,
+                                );
                               },
                             ),
                           ],
                         ),
+
                         Text(
                           '₹${(item.price * item.quantity).toStringAsFixed(0)}',
                           style: const TextStyle(
-                              fontWeight: FontWeight.bold,
-                              color: Colors.deepOrange,
-                              fontSize: 15),
+                            fontWeight: FontWeight.bold,
+                            color: Colors.deepOrange,
+                            fontSize: 15,
+                          ),
                         ),
                       ],
                     ),
@@ -96,6 +122,7 @@ class CartScreen extends StatelessWidget {
                 );
               },
             ),
+
       bottomNavigationBar: items.isEmpty
           ? null
           : Container(
@@ -107,17 +134,26 @@ class CartScreen extends StatelessWidget {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      const Text('Total',
-                          style: TextStyle(
-                              fontSize: 18, fontWeight: FontWeight.bold)),
-                      Text('₹${cart.totalAmount.toStringAsFixed(0)}',
-                          style: const TextStyle(
-                              fontSize: 20,
-                              fontWeight: FontWeight.bold,
-                              color: Colors.deepOrange)),
+                      const Text(
+                        'Total',
+                        style: TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      Text(
+                        '₹${cart.totalAmount.toStringAsFixed(0)}',
+                        style: const TextStyle(
+                          fontSize: 20,
+                          fontWeight: FontWeight.bold,
+                          color: Colors.deepOrange,
+                        ),
+                      ),
                     ],
                   ),
+
                   const SizedBox(height: 12),
+
                   SizedBox(
                     width: double.infinity,
                     child: ElevatedButton(
@@ -126,32 +162,23 @@ class CartScreen extends StatelessWidget {
                         foregroundColor: Colors.white,
                         padding: const EdgeInsets.symmetric(vertical: 16),
                         shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(10)),
+                          borderRadius: BorderRadius.circular(10),
+                        ),
                       ),
                       onPressed: () {
-                        showDialog(
-                          context: context,
-                          builder: (ctx) => AlertDialog(
-                            title: const Text('Order Placed! 🎉'),
-                            content: Text(
-                                'Your order of ₹${cart.totalAmount.toStringAsFixed(0)} has been placed successfully!'),
-                            actions: [
-                              TextButton(
-                                onPressed: () {
-                                  cart.clear();
-                                  Navigator.of(ctx).pop();
-                                  Navigator.of(context).pop();
-                                },
-                                child: const Text('OK',
-                                    style: TextStyle(
-                                        color: Colors.deepOrange)),
-                              ),
-                            ],
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => AddressScreen(
+                              totalAmount: cart.totalAmount,
+                            ),
                           ),
                         );
                       },
-                      child: const Text('Place Order',
-                          style: TextStyle(fontSize: 18)),
+                      child: const Text(
+                        'Place Order',
+                        style: TextStyle(fontSize: 18),
+                      ),
                     ),
                   ),
                 ],

@@ -1,7 +1,7 @@
 import 'cart_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'cart_provider.dart';
+import '../provider/cart_provider.dart';
 
 class MenuItem {
   final String id;
@@ -9,6 +9,8 @@ class MenuItem {
   final String description;
   final double price;
   final String emoji;
+  final String imageUrl;
+  final String category;
 
   MenuItem({
     required this.id,
@@ -16,6 +18,8 @@ class MenuItem {
     required this.description,
     required this.price,
     required this.emoji,
+    this.imageUrl = '',
+    this.category = 'All',
   });
 }
 
@@ -39,7 +43,7 @@ class MenuScreen extends StatelessWidget {
         title: Text(restaurantName),
         backgroundColor: Colors.deepOrange,
         foregroundColor: Colors.white,
-       actions: [
+        actions: [
           Padding(
             padding: const EdgeInsets.only(right: 12),
             child: Stack(
@@ -85,12 +89,11 @@ class MenuScreen extends StatelessWidget {
           ),
         ],
       ),
-        body: Column(
+      body: Column(
         children: [
-          // Restaurant header
           Container(
             width: double.infinity,
-            color: const Color.fromARGB(255, 208, 116, 105),
+            color: Colors.deepOrange,
             padding: const EdgeInsets.all(16),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -98,26 +101,59 @@ class MenuScreen extends StatelessWidget {
                 Text(restaurantName,
                     style: const TextStyle(
                         fontSize: 22, fontWeight: FontWeight.bold)),
-                Text(cuisine,
-                    style: TextStyle(color: Colors.grey.shade600)),
+                Text(cuisine, style: TextStyle(color: Colors.grey.shade600)),
               ],
             ),
           ),
-          // Menu items list
           Expanded(
             child: ListView.builder(
               itemCount: items.length,
               itemBuilder: (context, index) {
                 final item = items[index];
                 return Card(
-                  margin: const EdgeInsets.symmetric(
-                      horizontal: 12, vertical: 6),
+                  margin:
+                      const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                   child: Padding(
                     padding: const EdgeInsets.all(12),
                     child: Row(
                       children: [
-                        Text(item.emoji,
-                            style: const TextStyle(fontSize: 40)),
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(10),
+                          child: item.imageUrl.isNotEmpty
+                              ? Image.network(
+                                  item.imageUrl,
+                                  width: 70,
+                                  height: 70,
+                                  fit: BoxFit.cover,
+                                  loadingBuilder: (context, child, progress) {
+                                    if (progress == null) return child;
+                                    return Container(
+                                      width: 70,
+                                      height: 70,
+                                      color: Colors.grey[200],
+                                      child: const Center(
+                                        child: CircularProgressIndicator(
+                                            strokeWidth: 2),
+                                      ),
+                                    );
+                                  },
+                                  errorBuilder: (context, error, stackTrace) =>
+                                      Container(
+                                    width: 70,
+                                    height: 70,
+                                    color: Colors.grey[200],
+                                    child: Text(item.emoji,
+                                        style: const TextStyle(fontSize: 32)),
+                                  ),
+                                )
+                              : Container(
+                                  width: 70,
+                                  height: 70,
+                                  color: Colors.grey[200],
+                                  child: Text(item.emoji,
+                                      style: const TextStyle(fontSize: 32)),
+                                ),
+                        ),
                         const SizedBox(width: 12),
                         Expanded(
                           child: Column(
@@ -142,7 +178,8 @@ class MenuScreen extends StatelessWidget {
                         ElevatedButton(
                           style: ElevatedButton.styleFrom(
                             backgroundColor: Colors.deepOrange,
-                            foregroundColor: const Color.fromARGB(255, 208, 137, 137),
+                            foregroundColor:
+                                const Color.fromARGB(255, 208, 137, 137),
                             shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(8)),
                           ),
@@ -167,7 +204,6 @@ class MenuScreen extends StatelessWidget {
           ),
         ],
       ),
-      // Bottom cart summary
       bottomNavigationBar: cart.itemCount > 0
           ? Container(
               padding: const EdgeInsets.all(16),
@@ -183,23 +219,23 @@ class MenuScreen extends StatelessWidget {
                           color: Colors.white,
                           fontSize: 18,
                           fontWeight: FontWeight.bold)),
-                   ElevatedButton(
-                       style: ElevatedButton.styleFrom(
-                         backgroundColor: Colors.white,
-                         foregroundColor: Colors.deepOrange,
-                      ),
-                      onPressed: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(builder: (context) => CartScreen())
-                        );
-                      },
-                     child: const Text('View Cart'),
-                   ),
-                   ],
-                   ),
-                  )
-                  : null,
-                );
-                }
-              }
+                  ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.white,
+                      foregroundColor: Colors.deepOrange,
+                    ),
+                    onPressed: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (context) => CartScreen()),
+                      );
+                    },
+                    child: const Text('View Cart'),
+                  ),
+                ],
+              ),
+            )
+          : null,
+    );
+  }
+}

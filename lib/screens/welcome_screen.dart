@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'main.dart' show RestaurantListScreen;
+import '../main_navigation.dart' show MainNavigationScreen;
 
 class WelcomeScreen extends StatefulWidget {
   const WelcomeScreen({super.key});
@@ -15,7 +15,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
     Future.delayed(const Duration(seconds: 2), () {
       if (!mounted) return;
       Navigator.of(context).pushReplacement(
-        MaterialPageRoute(builder: (context) => const RestaurantListScreen()),
+        MaterialPageRoute(builder: (context) => const MainNavigationScreen()),
       );
     });
   }
@@ -31,7 +31,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
             Image.asset('assets/images/logo.jpg', height: 130),
             const SizedBox(height: 24),
             const Text(
-              'Welcome to mis carto!',
+              'Welcome to Foodify!',
               style: TextStyle(
                 color: Colors.white,
                 fontSize: 22,
